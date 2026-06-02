@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Gurukul Enterprise</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="header">
+            <h1 class="logo">Typing Gurukul</h1>
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="stat-label">Level</span>
+                    <span class="stat-value" id="levelDisplay">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">XP</span>
+                    <span class="stat-value" id="xpDisplay">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">WPM</span>
+                    <span class="stat-value" id="wpmDisplay">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Accuracy</span>
+                    <span class="stat-value" id="accuracyDisplay">100%</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="xp-bar-container">
+                <div class="xp-bar-fill" id="xpBar"></div>
+            </div>
+
+            <div class="typing-area">
+                <div class="text-display" id="textDisplay">
+                    <!-- Text to type will go here -->
+                </div>
+                <input type="text" id="typingInput" class="typing-input" autocomplete="off" autofocus placeholder="Type here to start...">
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
