@@ -3,45 +3,426 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Typing Gurukul Enterprise</title>
+    <title>TMP - 3D Gaming Edition</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="game-container">
-        <header class="header">
-            <h1 class="logo">Typing Gurukul</h1>
-            <div class="stats-panel">
-                <div class="stat-box">
-                    <span class="stat-label">Level</span>
-                    <span class="stat-value" id="levelDisplay">1</span>
+    <!-- Global background grid -->
+    <div class="grid-background"></div>
+
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <i class="fa-solid fa-keyboard logo-icon"></i>
+                <h1 class="logo">TMP</h1>
+            </div>
+
+            <nav class="nav-center">
+                <button class="nav-tab" data-target="dashboard">DASHBOARD</button>
+                <button class="nav-tab active" data-target="test">TEST</button>
+                <button class="nav-tab" data-target="achievements">ACHIEVEMENTS</button>
+                <button class="nav-tab" data-target="leaderboard">LEADERBOARD</button>
+            </nav>
+
+            <div class="nav-right">
+                <div class="user-level-info">
+                    <span class="level-badge">LVL <span id="levelDisplay">1</span></span>
+                    <div class="xp-container">
+                        <div class="xp-text"><span id="xpDisplay">0</span> XP</div>
+                        <div class="xp-bar-bg">
+                            <div id="xpBar" class="xp-bar-fill"></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="stat-box">
-                    <span class="stat-label">XP</span>
-                    <span class="stat-value" id="xpDisplay">0</span>
+                <div class="user-profile">
+                    <span class="callsign-label">CALLSIGN:</span>
+                    <span class="callsign-name">GUEST</span>
                 </div>
-                <div class="stat-box">
-                    <span class="stat-label">WPM</span>
-                    <span class="stat-value" id="wpmDisplay">0</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-label">Accuracy</span>
-                    <span class="stat-value" id="accuracyDisplay">100%</span>
-                </div>
+                <button class="settings-btn" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
             </div>
         </header>
 
+        <!-- Main Content Area -->
         <main class="main-content">
-            <div class="xp-bar-container">
-                <div class="xp-bar-fill" id="xpBar"></div>
-            </div>
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view">
+                <div class="dashboard-container">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-solid fa-bolt neon-cyan"></i> AVG WPM</div>
+                            <div class="stat-card-value neon-cyan" id="dashAvgWpm">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-solid fa-trophy neon-purple"></i> BEST WPM</div>
+                            <div class="stat-card-value text-white" id="dashBestWpm">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-solid fa-bullseye neon-green"></i> ACCURACY</div>
+                            <div class="stat-card-value neon-green" id="dashAvgAccuracy">0%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-solid fa-fire neon-yellow"></i> STREAK</div>
+                            <div class="stat-card-value neon-yellow" id="dashStreak">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-solid fa-check-circle neon-green"></i> PASSED</div>
+                            <div class="stat-card-value"><span class="neon-green">3</span> /3</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-regular fa-clock text-muted"></i> TIME</div>
+                            <div class="stat-card-value text-white">0h 0m</div>
+                        </div>
+                    </div>
 
-            <div class="typing-area">
-                <div class="text-display" id="textDisplay">
-                    <!-- Text to type will go here -->
+                    <!-- Daily Challenge -->
+                    <div class="daily-challenge-card">
+                        <div class="challenge-header"><i class="fa-solid fa-bullseye neon-cyan"></i> DAILY CHALLENGE</div>
+                        <h3 class="challenge-title">Top Row Tactics</h3>
+                        <p class="challenge-desc">Complete Top Row: T Y lesson</p>
+                        <button class="btn-primary w-100">START CHALLENGE</button>
+                    </div>
+
+                    <!-- Charts & Achievements -->
+                    <div class="charts-achievements-row">
+                        <div class="panel wpm-chart-panel">
+                            <div class="panel-header">WPM OVER TIME</div>
+                            <div class="panel-content empty-state">
+                                No data available. Complete some lessons or tests!
+                            </div>
+                        </div>
+                        <div class="panel achievements-panel">
+                            <div class="panel-header">
+                                <span>RECENT ACHIEVEMENTS</span>
+                                <a href="#" class="view-all-link">View All</a>
+                            </div>
+                            <div class="panel-content empty-state">
+                                No achievements yet. Keep typing!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Training Modules -->
+                    <h3 class="section-title neon-cyan">TRAINING MODULES</h3>
+
+                    <div class="training-modules">
+                        <div class="module-card expanded">
+                            <div class="module-header">
+                                <div class="module-icon"><i class="fa-solid fa-keyboard"></i></div>
+                                <div class="module-info">
+                                    <h4>TOUCH TYPING COURSE</h4>
+                                    <p>12 lessons • Master all keys step-by-step</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="module-content">
+                                <div class="lessons-grid">
+                                    <!-- Lesson 1 -->
+                                    <div class="lesson-card completed">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#1</span>
+                                            <i class="fa-solid fa-check-circle text-green"></i>
+                                        </div>
+                                        <div class="lesson-title">Home Row: F J</div>
+                                        <div class="lesson-badges">
+                                            <span class="badge badge-blue">28 WPM</span>
+                                            <span class="badge badge-green">92%</span>
+                                        </div>
+                                    </div>
+                                    <!-- Lesson 2 -->
+                                    <div class="lesson-card completed">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#2</span>
+                                            <i class="fa-solid fa-check-circle text-green"></i>
+                                        </div>
+                                        <div class="lesson-title">Home Row: D K</div>
+                                        <div class="lesson-badges">
+                                            <span class="badge badge-blue">24 WPM</span>
+                                            <span class="badge badge-green">88%</span>
+                                        </div>
+                                    </div>
+                                    <!-- Lesson 3 -->
+                                    <div class="lesson-card active-lesson">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#3</span>
+                                        </div>
+                                        <div class="lesson-title">Home Row: S L</div>
+                                        <div class="lesson-action">
+                                            <button class="btn-outline-blue">START</button>
+                                        </div>
+                                    </div>
+                                    <!-- Lesson 4 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#4</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Home Row: A ;</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 5 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#5</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Home Row: G H</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 6 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#6</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Top Row: E I</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 7 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#7</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Top Row: R U</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 8 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#8</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Top Row: T Y</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 9 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#9</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Top Row: W O Q P</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 10 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#10</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Bottom Row: V N</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 11 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#11</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Bottom Row: C M B X</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                    <!-- Lesson 12 -->
+                                    <div class="lesson-card locked">
+                                        <div class="lesson-header">
+                                            <span class="lesson-num">#12</span>
+                                            <i class="fa-solid fa-lock text-muted"></i>
+                                        </div>
+                                        <div class="lesson-title">Bottom Row: Z , . /</div>
+                                        <div class="lesson-status">LOCKED</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-header">
+                                <div class="module-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <div class="module-info">
+                                    <h4>SPEED BUILDING COURSE</h4>
+                                    <p>8 lessons • Build muscle memory & speed</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right toggle-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-header">
+                                <div class="module-icon"><i class="fa-solid fa-hashtag"></i></div>
+                                <div class="module-info">
+                                    <h4>NUMBERS & SYMBOLS</h4>
+                                    <p>6 lessons • Master the number row</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right toggle-icon"></i>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <input type="text" id="typingInput" class="typing-input" autocomplete="off" autofocus placeholder="Type here to start...">
-            </div>
+            </section>
+
+            <!-- Test View -->
+            <section id="test" class="view active">
+                <div class="test-container">
+                    <div class="test-header">
+                        <div class="test-controls">
+                            <button class="icon-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                            <div class="duration-pills">
+                                <button class="pill active">60 SEC</button>
+                                <button class="pill">2 MIN</button>
+                                <button class="pill">5 MIN</button>
+                                <button class="pill">CUSTOM</button>
+                            </div>
+                        </div>
+                        <div class="test-stats">
+                            <div class="stat-item">
+                                <span class="stat-label"><i class="fa-regular fa-clock"></i> TIME</span>
+                                <span class="stat-value" id="timeDisplay">60s</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">WPM</span>
+                                <span class="stat-value neon-cyan" id="wpmDisplay">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">ACC</span>
+                                <span class="stat-value neon-green" id="accuracyDisplay">100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="typing-area">
+                        <div class="start-overlay" id="startOverlay">START TYPING TO BEGIN</div>
+                        <div id="textDisplay" class="text-display"></div>
+                        <input id="typingInput" class="hidden-input" autocomplete="off" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements View -->
+            <section id="achievements" class="view">
+                <div class="dashboard-container">
+                    <h3 class="section-title neon-purple"><i class="fa-solid fa-medal"></i> TROPHY ROOM</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-solid fa-unlock neon-cyan"></i> UNLOCKED</div>
+                            <div class="stat-card-value text-white">4 / 32</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header"><i class="fa-solid fa-star neon-yellow"></i> RAREST</div>
+                            <div class="stat-card-value neon-yellow">Speed Demon</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-achievements-row" style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+                        <div class="panel achievements-panel">
+                            <div class="panel-header">ALL ACHIEVEMENTS</div>
+                            <div class="panel-content" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+                                <!-- Ach 1 -->
+                                <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--neon-cyan); padding: 1rem; border-radius: 8px; display: flex; gap: 1rem; align-items: center;">
+                                    <div style="font-size: 2rem; color: var(--neon-cyan);"><i class="fa-solid fa-keyboard"></i></div>
+                                    <div>
+                                        <div style="font-family: 'Press Start 2P', monospace; font-size: 0.7rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">FIRST KEYSTROKE</div>
+                                        <div style="font-size: 0.8rem; color: #aaa;">Complete your first test</div>
+                                    </div>
+                                </div>
+                                <!-- Ach 2 -->
+                                <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--neon-purple); padding: 1rem; border-radius: 8px; display: flex; gap: 1rem; align-items: center;">
+                                    <div style="font-size: 2rem; color: var(--neon-purple);"><i class="fa-solid fa-bolt"></i></div>
+                                    <div>
+                                        <div style="font-family: 'Press Start 2P', monospace; font-size: 0.7rem; color: var(--neon-purple); margin-bottom: 0.3rem;">SPEED DEMON</div>
+                                        <div style="font-size: 0.8rem; color: #aaa;">Hit 100 WPM</div>
+                                    </div>
+                                </div>
+                                <!-- Ach 3 (Locked) -->
+                                <div style="background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); padding: 1rem; border-radius: 8px; display: flex; gap: 1rem; align-items: center; opacity: 0.5;">
+                                    <div style="font-size: 2rem; color: var(--border-color);"><i class="fa-solid fa-lock"></i></div>
+                                    <div>
+                                        <div style="font-family: 'Press Start 2P', monospace; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem;">FLAWLESS</div>
+                                        <div style="font-size: 0.8rem; color: #666;">100% Accuracy on 5 min test</div>
+                                    </div>
+                                </div>
+                                 <!-- Ach 4 (Locked) -->
+                                <div style="background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); padding: 1rem; border-radius: 8px; display: flex; gap: 1rem; align-items: center; opacity: 0.5;">
+                                    <div style="font-size: 2rem; color: var(--border-color);"><i class="fa-solid fa-lock"></i></div>
+                                    <div>
+                                        <div style="font-family: 'Press Start 2P', monospace; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem;">MARATHON</div>
+                                        <div style="font-size: 0.8rem; color: #666;">Type 10,000 words total</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard View -->
+            <section id="leaderboard" class="view">
+                <div class="dashboard-container">
+                    <h3 class="section-title neon-yellow"><i class="fa-solid fa-ranking-star"></i> GLOBAL RANKINGS</h3>
+
+                    <div class="panel" style="margin-top: 1.5rem;">
+                        <div class="panel-header" style="display: flex; justify-content: space-between;">
+                            <span>TOP TYPISTS</span>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">UPDATED HOURLY</span>
+                        </div>
+                        <div class="panel-content" style="padding: 0;">
+                            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.8rem;">
+                                        <th style="padding: 1rem;">RANK</th>
+                                        <th style="padding: 1rem;">CALLSIGN</th>
+                                        <th style="padding: 1rem;">WPM</th>
+                                        <th style="padding: 1rem;">ACCURACY</th>
+                                        <th style="padding: 1rem;">LEVEL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(255, 204, 0, 0.1);">
+                                        <td style="padding: 1rem; font-family: 'Press Start 2P'; color: var(--neon-yellow);">1</td>
+                                        <td style="padding: 1rem; color: white;"><i class="fa-solid fa-crown neon-yellow"></i> CYBER_NINJA</td>
+                                        <td style="padding: 1rem; color: var(--neon-cyan); font-weight: bold;">152</td>
+                                        <td style="padding: 1rem;">99.8%</td>
+                                        <td style="padding: 1rem; color: var(--neon-purple);">87</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(192, 192, 192, 0.05);">
+                                        <td style="padding: 1rem; font-family: 'Press Start 2P'; color: silver;">2</td>
+                                        <td style="padding: 1rem; color: white;">NEON_DRIFTER</td>
+                                        <td style="padding: 1rem; color: var(--neon-cyan); font-weight: bold;">145</td>
+                                        <td style="padding: 1rem;">98.5%</td>
+                                        <td style="padding: 1rem; color: var(--neon-purple);">72</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(205, 127, 50, 0.05);">
+                                        <td style="padding: 1rem; font-family: 'Press Start 2P'; color: #cd7f32;">3</td>
+                                        <td style="padding: 1rem; color: white;">SYNTH_WAVE</td>
+                                        <td style="padding: 1rem; color: var(--neon-cyan); font-weight: bold;">138</td>
+                                        <td style="padding: 1rem;">97.2%</td>
+                                        <td style="padding: 1rem; color: var(--neon-purple);">64</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                        <td style="padding: 1rem; font-family: 'Press Start 2P'; color: var(--text-muted);">4</td>
+                                        <td style="padding: 1rem; color: white;">GHOST_IN_SHELL</td>
+                                        <td style="padding: 1rem; color: var(--neon-cyan); font-weight: bold;">135</td>
+                                        <td style="padding: 1rem;">99.1%</td>
+                                        <td style="padding: 1rem; color: var(--neon-purple);">55</td>
+                                    </tr>
+                                    <!-- Current User Placeholder -->
+                                    <tr style="background: rgba(0, 255, 204, 0.1); border: 1px solid var(--neon-cyan);">
+                                        <td style="padding: 1rem; font-family: 'Press Start 2P'; color: var(--text-muted);">42</td>
+                                        <td style="padding: 1rem; color: white;">YOU (GUEST)</td>
+                                        <td style="padding: 1rem; color: var(--neon-cyan); font-weight: bold;" id="leaderboardWpm">0</td>
+                                        <td style="padding: 1rem;" id="leaderboardAcc">0%</td>
+                                        <td style="padding: 1rem; color: var(--neon-purple);" id="leaderboardLevel">1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
     <script src="app.js"></script>
